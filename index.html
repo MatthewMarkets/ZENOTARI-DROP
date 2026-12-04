@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZENOTARI — Drop 001</title>
+<meta name="description" content="Drop 001 is coming. Join the list for first access.">
+<meta name="theme-color" content="#F5EBDA">
+<meta property="og:title" content="ZENOTARI — Drop 001">
+<meta property="og:description" content="Drop 001. Chrome. Soon. Join the list for first access.">
+<meta property="og:type" content="website">
+
+<!-- Favicon: upload these files next to index.html -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Courier+Prime:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#F5EBDA;
+  --tan:#E3D2B5;
+  --ink:#0A0A0A;
+  --shadow:6px 6px 0 var(--ink);
+  --wordmark:"Special Elite","Courier Prime","Courier New",monospace;
+  --display:"Bungee","Archivo Black",Impact,sans-serif;
+  --body:"Courier Prime","Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--cream);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.5;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* Marquee */
+.marquee{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--ink)}
+.marquee-track{display:inline-flex;animation:scroll 28s linear infinite}
+.marquee span{font-family:var(--display);font-size:.95rem;letter-spacing:.12em;padding:.55rem 0;padding-right:2rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* Checkered strip */
+.check{height:22px;border-block:3px solid var(--ink);
+  background:repeating-conic-gradient(var(--ink) 0 25%,var(--cream) 0 50%) 0 0/22px 22px}
+
+main{max-width:760px;margin:0 auto;padding:2.5rem 1.25rem 3rem;position:relative}
+
+/* Sparkles */
+.spark{position:absolute;width:34px;height:34px;color:var(--ink);animation:twinkle 3.2s ease-in-out infinite}
+.spark svg{width:100%;height:100%;fill:currentColor;display:block}
+.s1{top:1.2rem;left:.4rem}
+.s2{top:9rem;right:.2rem;width:22px;height:22px;animation-delay:.8s}
+.s3{top:26rem;left:-.2rem;width:20px;height:20px;animation-delay:1.6s}
+.s4{bottom:7rem;right:.6rem;width:40px;height:40px;animation-delay:2.2s}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.6) rotate(45deg);opacity:.5}}
+
+/* Hero */
+.hero{text-align:center;padding:1.5rem 0 2.25rem;position:relative}
+.wordmark{
+  font-family:var(--wordmark);font-weight:400;
+  font-size:clamp(2.1rem,11.5vw,4.6rem);
+  letter-spacing:.42em;margin-right:-.42em; /* offsets trailing letter-space so it centers */
+  line-height:1.1;
+}
+.tagline{font-family:var(--display);font-size:clamp(1rem,4.4vw,1.5rem);margin-top:1rem;letter-spacing:.04em}
+.badge{
+  position:absolute;right:-.2rem;top:-1.6rem;width:92px;height:92px;border-radius:50%;
+  background:var(--tan);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+  display:grid;place-items:center;animation:spin 14s linear infinite;
+  font-family:var(--display);font-size:.8rem;line-height:1.05;text-align:center;
+}
+.badge b{display:block;font-size:1.35rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Panels */
+.panel{background:var(--tan);border:3px solid var(--ink);box-shadow:var(--shadow);padding:1.4rem 1.2rem;margin-top:2rem}
+.panel h2{font-family:var(--display);font-weight:400;font-size:1.15rem;letter-spacing:.05em;margin-bottom:1rem}
+
+/* Countdown */
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.unit{background:var(--cream);border:3px solid var(--ink);text-align:center;padding:.7rem .2rem .5rem}
+.num{display:block;font-family:var(--display);font-size:clamp(1.8rem,10vw,3.6rem);line-height:1}
+.lbl{display:block;font-size:.68rem;font-weight:700;letter-spacing:.12em;margin-top:.45rem;text-transform:uppercase}
+.live{text-align:center;padding:.5rem 0}
+.live-title{font-family:var(--display);font-size:clamp(2.4rem,13vw,4.6rem);line-height:1;margin-bottom:1.2rem}
+[hidden]{display:none!important}
+
+/* Buttons + form */
+.btn{
+  display:inline-block;font-family:var(--display);font-size:1rem;letter-spacing:.05em;
+  background:var(--ink);color:var(--cream);border:3px solid var(--ink);
+  padding:.85rem 1.4rem;cursor:pointer;text-decoration:none;
+  box-shadow:5px 5px 0 var(--tan),5px 5px 0 3px var(--ink);
+  transition:transform .08s,box-shadow .08s;
+}
+.btn:hover{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--tan),1px 1px 0 3px var(--ink)}
+.btn:active{transform:translate(5px,5px);box-shadow:none}
+.btn:disabled{opacity:.6;cursor:wait}
+.row{display:flex;gap:.8rem;flex-wrap:wrap}
+.row input{
+  flex:1 1 220px;font:inherit;font-size:1rem;padding:.85rem .9rem;background:var(--cream);
+  color:var(--ink);border:3px solid var(--ink);border-radius:0;min-width:0;
+}
+.row input::placeholder{color:#6b6253}
+.note{font-size:.85rem;margin-top:.9rem}
+.msg{font-family:var(--display);font-size:1.05rem;line-height:1.4}
+.err{margin-top:.8rem;font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hp{display:none}
+
+/* Footer */
+footer{border-top:3px solid var(--ink);text-align:center;padding:1.5rem 1rem 2rem;font-size:.9rem}
+footer nav{display:flex;justify-content:center;gap:1.5rem;margin-bottom:.7rem;font-family:var(--display);letter-spacing:.05em}
+footer a{text-decoration:none;border-bottom:3px solid var(--ink)}
+footer a:hover{background:var(--ink);color:var(--cream)}
+
+@media (max-width:480px){
+  .badge{width:74px;height:74px;font-size:.62rem;top:-2.4rem}
+  .badge b{font-size:1.05rem}
+  .timer{gap:.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee-track,.badge,.spark{animation:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>ZENOTARI • DROP 001 • CHROME • COMING SOON • ZENOTARI • DROP 001 • CHROME • COMING SOON • ZENOTARI • DROP 001 • CHROME • COMING SOON •</span>
+    <span>ZENOTARI • DROP 001 • CHROME • COMING SOON • ZENOTARI • DROP 001 • CHROME • COMING SOON • ZENOTARI • DROP 001 • CHROME • COMING SOON •</span>
+  </div>
+</div>
+
+<main>
+  <!-- 4-point sparkles -->
+  <div class="spark s1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div>
+  <div class="spark s2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div>
+  <div class="spark s3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div>
+  <div class="spark s4" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div>
+
+  <header class="hero">
+    <div class="badge" aria-hidden="true"><div>DROP<b>001</b></div></div>
+    <h1 class="wordmark">ZENOTARI</h1>
+    <p class="tagline" id="tagline">Drop 001. Chrome. Soon.</p>
+  </header>
+
+  <section class="panel" aria-label="Countdown">
+    <div id="countdown-wrap" aria-live="polite">
+      <h2>Drop 001 starts in</h2>
+      <div class="timer" id="timer">
+        <div class="unit"><span class="num" id="d">--</span><span class="lbl">Days</span></div>
+        <div class="unit"><span class="num" id="h">--</span><span class="lbl">Hours</span></div>
+        <div class="unit"><span class="num" id="m">--</span><span class="lbl">Minutes</span></div>
+        <div class="unit"><span class="num" id="s">--</span><span class="lbl">Seconds</span></div>
+      </div>
+    </div>
+    <div class="live" id="live" hidden>
+      <div class="live-title">LIVE NOW!</div>
+      <a class="btn" id="shop" href="#">SHOP THE DROP</a>
+    </div>
+  </section>
+
+  <div class="check" style="margin-top:2rem" aria-hidden="true"></div>
+
+  <section class="panel" aria-labelledby="join-h">
+    <h2 id="join-h">Get early access</h2>
+
+    <!-- Netlify Forms. Keep name="waitlist" and the hidden form-name field. -->
+    <form id="waitlist" name="waitlist" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="waitlist">
+      <p class="hp"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="row">
+        <label class="sr" for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="Your email address" required autocomplete="email">
+        <button class="btn" type="submit" id="submit">Join the list</button>
+      </div>
+      <p class="note" id="note">Join for first access to Drop 001.</p>
+      <p class="err" id="err" role="alert" hidden>Something went wrong. Check your email and try again.</p>
+    </form>
+    <p class="msg" id="thanks" role="status" hidden>You're on the list. Watch your inbox.</p>
+  </section>
+</main>
+
+<footer>
+  <nav>
+    <a href="https://instagram.com/zenotari" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://tiktok.com/@zenotari" target="_blank" rel="noopener">TikTok</a>
+  </nav>
+  <p>© 2026 ZENOTARI</p>
+</footer>
+
+<script>
+/* ===== EDIT THESE ===== */
+const TARGET   = "2026-12-12T12:00:00-05:00"; // Dec 12, 2026 at 12:00 PM Eastern
+const STORE_URL = "#";                          // put your store link here when ready
+/* ====================== */
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const targetMs = new Date(TARGET).getTime();
+let timer;
+
+function goLive(){
+  $("countdown-wrap").hidden = true;
+  $("live").hidden = false;
+  $("shop").href = STORE_URL;
+  $("tagline").textContent = "Drop 001 is live.";
+  $("join-h").textContent = "Join the list for the next drop";
+  $("note").textContent = "Get first access to future drops.";
+  clearInterval(timer);
+}
+
+function tick(){
+  const diff = targetMs - Date.now();
+  if (diff <= 0) { goLive(); return; }
+  const t = Math.floor(diff / 1000);
+  $("d").textContent = pad(Math.floor(t / 86400));
+  $("h").textContent = pad(Math.floor(t % 86400 / 3600));
+  $("m").textContent = pad(Math.floor(t % 3600 / 60));
+  $("s").textContent = pad(t % 60);
+}
+
+tick();                       // render the right state immediately
+if (targetMs > Date.now()) timer = setInterval(tick, 1000);
+
+/* Waitlist form: posts to Netlify without reloading the page */
+$("waitlist").addEventListener("submit", async e => {
+  e.preventDefault();
+  const form = e.target, btn = $("submit");
+  btn.disabled = true; $("err").hidden = true;
+  try {
+    const res = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString()
+    });
+    if (!res.ok) throw new Error(res.status);
+    form.hidden = true;
+    $("thanks").hidden = false;
+  } catch (err) {
+    $("err").hidden = false;
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
